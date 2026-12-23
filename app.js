@@ -1,7 +1,7 @@
 const legacyPosts = [
   {
     id: "post-contra-bq",
-    title: "面试一紧张，我就默念《魂斗罗》秘籍",
+    title: "BQ 轮 Tip: 魂斗罗秘籍",
     publishedAt: "2026-12-23T21:18:43",
     source: "庆橙",
     summary: "关于 BQ 轮，其实有很多流行的总结，比如 STAR（Situation, Task, Action, Result）、CARL（Context, Action, Result, Learn）。但是我还是常常在回答的时候思维跳跃，或者一紧张就找不着北。"
@@ -467,7 +467,7 @@ const pages = {
       </section>
     `
   },
-  "post-contra-bq": post("面试一紧张，我就默念《魂斗罗》秘籍", "2026-12-23", `
+  "post-contra-bq": post("BQ 轮 Tip: 魂斗罗秘籍", "2026-12-23", `
     <p>关于 BQ 轮，其实有很多流行的总结，比如 STAR（Situation, Task, Action, Result）、CARL（Context, Action, Result, Learn）。但是我还是常常在回答的时候思维跳跃，或者一紧张就找不着北。</p>
     <p>后来我总结出了一套类似《魂斗罗》秘籍的方法，让自己说话更有条理，也更有方向感和节奏感。</p>
     <p>上上下下左右左右 BABA</p>

@@ -42,6 +42,18 @@ const siteTranslations = {
 };
 
 const englishArticles = {
+  "post-contra-bq": {
+    title: "BQ Tip: The Contra Code",
+    content: `<p>I know STAR and CARL by heart. But when I get nervous in a behavioral interview, I still jump around and lose my train of thought.</p>
+      <p>In Contra, a cheat code gave you 30 lives instead of three. I use it to organize my stories, with an extra BA for reflection. Each BA stands for Before and After.</p>
+      <p>Up, Up, Down, Down, Left, Right, Left, Right, B A, B A</p>
+      <p>Up, Up<br>My manager, then my skip-level manager or org lead. Where did we disagree? How did I win their support?</p>
+      <p>Down, Down<br>My team, then our partner team. How did we split the work? Who got stuck, and how did I help?</p>
+      <p>Left, Right, Left, Right<br>I replay the conversation with product and data science. Who pushed back? What changed their mind?</p>
+      <p>BA<br>What principle guided my decision? Which trade-offs did I make, and how did it turn out?</p>
+      <p>BA<br>What could I have done better? How did I apply that lesson on my next project?</p>
+      <p>I run through the whole code when I practice. In the interview, I pick the parts that answer the question.</p>`
+  },
   "post-first": {
     title: "The First Post",
     content: `<p>The slightly dramatic name of this little site came to me in a dream. I thought it sounded cool, so I kept it.</p><p>I hope to make this a home for my writing and creative work—a repository where scattered thoughts and small details have room to unfold.</p>`
