@@ -433,15 +433,23 @@ function renderBookCard(book) {
 const pages = {
   home: {
     title: "Home",
-    text: "Jingyu 庆橙 Snoooooow personal website homepage software writing books.",
+    text: ["Jing Yu Jingyu 庆橙 Snoooooow OpenAI", ...Object.values(siteTranslations).map(
+      (copy) => [copy.introExperience, copy.introEarlier, copy.introEducation].join(" ")
+    )].join(" "),
     render: () => `
       <section class="home">
-        <section class="home-writing" aria-label="${t("writing")}">
-          ${renderPostList(writingArticles.slice(0, 6))}
-          <div class="archive-pager-wrap">
-            <a class="archive-pager" href="#blog" data-route="blog" aria-label="${t("viewAll")}">»</a>
+        <img class="portrait" src="./assets/jing-yu.jpg" width="392" height="392" alt="Jing Yu" />
+        <div class="home-intro">
+          <h1>${t("introTitle")}</h1>
+          <p class="tagline">Member of Technical Staff at OpenAI</p>
+          <p>${t("introExperience")}</p>
+          <p>${t("introEarlier")}</p>
+          <p>${t("introEducation")}</p>
+          <div class="home-links">
+            <a href="#blog" data-route="blog">${t("viewAll")} <span aria-hidden="true">→</span></a>
+            <a href="https://www.linkedin.com/in/real-jing-yu/" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
           </div>
-        </section>
+        </div>
       </section>
     `
   },
@@ -650,7 +658,7 @@ function navigate(route) {
   app.innerHTML = pages[key].render();
   const visibleTitle = pages[key].displayTitle ? pages[key].displayTitle() :
     ({ home: t("brand"), blog: t("writing"), "reading-notes": t("readingNotes"), books: t("reading") }[key] || pages[key].title);
-  document.title = key === "home" ? `${t("brand")} — Jingyu` : `${visibleTitle} | ${t("brand")}`;
+  document.title = key === "home" ? `Jing Yu — ${t("brand")}` : `${visibleTitle} | ${t("brand")}`;
   mobileNav.classList.remove("is-open");
   app.focus({ preventScroll: true });
   window.scrollTo({ top: 0, left: 0 });
