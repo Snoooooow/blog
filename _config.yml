@@ -18,10 +18,9 @@
 # You can create any custom variable you would like, and they will be accessible
 # in the templates via {{ site.myvariable }}.
 
-title: 庆橙
+title: Jing Yu
 email: your-email@example.com
-description: >- # this means to ignore newlines until "baseurl:"
-  庆橙的小站
+description: Writing on technology, books, and everyday life by Jing Yu.
 
 # Build settings
 theme: minima

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <rss version="2.0">
   <channel>
-    <title>庆橙</title>
+    <title>Jing Yu</title>
     <link>https://snoooooow.github.io/blog/</link>
-    <description>Jingyu 的写作、技术、阅读与生活笔记。</description>
+    <description>Writing on technology, books, and everyday life by Jing Yu.</description>
     <item>
       <title>BQ 轮 Tip: 魂斗罗秘籍</title>
       <link>https://snoooooow.github.io/blog/#post-contra-bq</link>
@@ -86,7 +86,7 @@
       <link>https://snoooooow.github.io/blog/#post-january</link>
       <guid>https://snoooooow.github.io/blog/#post-january</guid>
       <pubDate>Sun, 29 Jan 2023 07:15:19 +0000</pubDate>
-      <description>关于 level / 管理者祛魅，以及行为和目的互相生成的短笔记。</description>
+      <description>行为产生目的，目的又产生更多相关行为。以至于前后无从分清。</description>
     </item>
     <item>
       <title>有时候人会忘记把自己当做是个人看</title>

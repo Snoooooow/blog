@@ -66,19 +66,9 @@ input:focus-visible {
 }
 
 .brand {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 10px;
   font-size: 1.25rem;
   font-weight: 700;
   letter-spacing: -0.035em;
-}
-
-.brand small {
-  color: var(--muted);
-  font-size: 0.85rem;
-  font-weight: 400;
-  letter-spacing: 0.05em;
 }
 
 .eyebrow,
@@ -118,8 +108,16 @@ input:focus-visible {
 
 .desktop-nav > a,
 .mobile-nav a { color: var(--muted); }
+.desktop-nav > a[aria-current="page"],
+.mobile-nav a[aria-current="page"],
 .desktop-nav > a:hover,
 .mobile-nav a:hover { color: var(--ink); }
+
+.desktop-nav > a[aria-current="page"],
+.mobile-nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
 
 .search-button {
   width: 154px;
@@ -202,7 +200,6 @@ html:has(.home) {
   width: 100%;
   height: auto;
   border-radius: 12px;
-  filter: grayscale(100%);
 }
 
 .home-intro h1 {
@@ -235,13 +232,15 @@ html:has(.home) {
   font-size: 0.94rem;
 }
 
-.home-links a {
+.home-intro a,
+.archive-link {
   text-decoration: underline;
   text-decoration-color: #b0b3b7;
   text-underline-offset: 0.32em;
 }
 
-.home-links a:hover { text-decoration-color: currentColor; }
+.home-intro a:hover,
+.archive-link:hover { text-decoration-color: currentColor; }
 
 .page { max-width: 760px; }
 
@@ -261,6 +260,15 @@ html:has(.home) {
 .archive-page { max-width: none; }
 .archive-page .page-lede { margin: 16px 0 58px; }
 
+.archive-link {
+  display: inline-block;
+  margin-top: 36px;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.archive-page > h1 + .post-list { margin-top: 32px; }
+
 .writing-section { margin-top: 58px; }
 .writing-section + .writing-section { margin-top: 72px; }
 
@@ -272,6 +280,27 @@ html:has(.home) {
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+.thought-list {
+  margin: clamp(1.75rem, 5vw, 3rem) 0 0;
+  border-block: 1px solid var(--line);
+  padding-inline-start: 1.25rem;
+  list-style: disc;
+}
+
+.thought-list li {
+  padding: clamp(1.25rem, 4vw, 2rem) 0;
+}
+
+.thought-list li + li { border-top: 1px solid var(--line); }
+
+.thought-list p {
+  max-width: 60ch;
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(1.15rem, 2.6vw, 1.45rem);
+  line-height: 1.75;
 }
 
 .post-list { border-bottom: 1px solid var(--line); }

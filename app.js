@@ -1,30 +1,25 @@
+const siteName = "Jing Yu";
+
 const legacyPosts = [
   {
     id: "post-contra-bq",
     title: "BQ 轮 Tip: 魂斗罗秘籍",
     publishedAt: "2026-12-23T21:18:43",
-    source: "庆橙",
+    source: siteName,
     summary: "关于 BQ 轮，其实有很多流行的总结，比如 STAR（Situation, Task, Action, Result）、CARL（Context, Action, Result, Learn）。但是我还是常常在回答的时候思维跳跃，或者一紧张就找不着北。"
-  },
-  {
-    id: "post-january",
-    title: "一月",
-    publishedAt: "2023-01-28T23:15:19",
-    source: "庆橙",
-    summary: "关于 level / 管理者祛魅，以及行为和目的互相生成的短笔记。"
   },
   {
     id: "post-wang-xiaobo",
     title: "有时候人会忘记把自己当做是个人看",
     publishedAt: "2020-02-02T18:34:19",
-    source: "庆橙",
+    source: siteName,
     summary: "重读《思维的乐趣》：关于王小波、思维、自由、传统和真实表达。"
   },
   {
     id: "post-first",
     title: "第一篇",
     publishedAt: "2020-01-26T17:17:19",
-    source: "庆橙",
+    source: siteName,
     summary: "这个中二的小站名字是我梦中出现的名字。以后在这里集中写一些东西。"
   }
 ];
@@ -69,13 +64,16 @@ const readingNoteIds = new Set([
   "medium-a31d025bb2b",
   "medium-43177d6feb22"
 ]);
+const archivedArticleIds = new Set(["post-first", "medium-c816723405ec"]);
+const archivedArticles = articleIndex.filter((article) => archivedArticleIds.has(article.id));
 const readingNotes = articleIndex.filter((article) => readingNoteIds.has(article.id));
-const writingArticles = articleIndex.filter((article) => !readingNoteIds.has(article.id));
+const writingArticles = articleIndex.filter(
+  (article) => !readingNoteIds.has(article.id) && !archivedArticleIds.has(article.id)
+);
 
 const technicalWritingIds = new Set([
   "wp-78",
-  "wp-15",
-  "medium-c816723405ec"
+  "wp-15"
 ]);
 const shortWritingIds = new Set([
   "post-contra-bq",
@@ -88,6 +86,17 @@ const shortWritingArticles = writingArticles.filter((article) => shortWritingIds
 const miscellaneousArticles = writingArticles.filter(
   (article) => !technicalWritingIds.has(article.id) && !shortWritingIds.has(article.id)
 );
+
+const thoughts = [
+  {
+    zh: "必须先走错误的道路上，才能最终走在正确的道路上。重要的是走在道路上。选择都是薛定谔的猫，重要的是薛定谔要去打开那个盒子盖。",
+    en: "You have to take the wrong path before you can find the right one. What matters is that you’re on a path. Every choice is like Schrödinger’s cat. What matters is that Schrödinger actually opens the box."
+  },
+  {
+    zh: "行为产生目的，目的又产生更多相关行为。以至于前后无从分清。",
+    en: "Actions give rise to goals, and those goals lead to more actions, until it’s hard to tell which came first."
+  }
+];
 
 let currentLanguage = new URLSearchParams(window.location.search).get("lang") === "en" ? "en" : "zh";
 
@@ -430,24 +439,28 @@ function renderBookCard(book) {
   `;
 }
 
+const homeIntro = {
+  greeting: `Hi, I’m ${siteName}.`,
+  currentWork: "ChatGPT Search Engineering, Shopping, and Personalization at OpenAI.",
+  background: "Previously, I worked on ML Platform at Cruise and Dynamic Pricing at Uber Eats.",
+  personal: 'Outside work, I <a href="#books" data-route="books">read</a> and write. I’m an explorer at heart, curious about how things work and what other people notice that I miss.'
+};
+
 const pages = {
   home: {
     title: "Home",
-    text: ["Jing Yu Jingyu 庆橙 Snoooooow OpenAI", ...Object.values(siteTranslations).map(
-      (copy) => [copy.introExperience, copy.introEarlier, copy.introEducation].join(" ")
-    )].join(" "),
+    text: Object.values(homeIntro).join(" ").replace(/<[^>]+>/g, ""),
     render: () => `
       <section class="home">
         <img class="portrait" src="./assets/jing-yu.jpg" width="392" height="392" alt="Jing Yu" />
-        <div class="home-intro">
-          <h1>${t("introTitle")}</h1>
-          <p class="tagline">Member of Technical Staff at OpenAI</p>
-          <p>${t("introExperience")}</p>
-          <p>${t("introEarlier")}</p>
-          <p>${t("introEducation")}</p>
+        <div class="home-intro" lang="en">
+          <h1>${homeIntro.greeting}</h1>
+          <p class="tagline">${homeIntro.currentWork}</p>
+          <p>${homeIntro.background}</p>
+          <p>${homeIntro.personal}</p>
           <div class="home-links">
-            <a href="#blog" data-route="blog">${t("viewAll")} <span aria-hidden="true">→</span></a>
-            <a href="https://www.linkedin.com/in/real-jing-yu/" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+            <a href="#blog" data-route="blog">View all articles <span aria-hidden="true">→</span></a>
+            <a href="https://www.linkedin.com/in/real-jing-yu/" target="_blank" rel="noreferrer" data-outbound="LinkedIn">LinkedIn <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </section>
@@ -462,6 +475,32 @@ const pages = {
         ${renderWritingSection("technical", technicalArticles)}
         ${renderWritingSection(currentLanguage === "en" ? "Short Pieces" : "写的小短文", shortWritingArticles)}
         ${renderWritingSection(currentLanguage === "en" ? "Miscellany" : "杂思", miscellaneousArticles)}
+        <a class="archive-link" href="#archive" data-route="archive">${t("archive")} <span aria-hidden="true">→</span></a>
+      </section>
+    `
+  },
+  archive: {
+    title: "Archive",
+    displayTitle: () => t("archive"),
+    text: "归档 Archive",
+    render: () => `
+      <section class="page archive-page">
+        <a class="back-link" href="#blog" data-route="blog">← ${t("backToWriting")}</a>
+        <h1>${t("archive")}</h1>
+        ${renderPostList(archivedArticles)}
+      </section>
+    `
+  },
+  thoughts: {
+    title: "Thoughts",
+    displayTitle: () => t("thoughts"),
+    text: "一月 January " + thoughts.map(({ zh, en }) => `${zh} ${en}`).join(" "),
+    render: () => `
+      <section class="page thoughts-page">
+        <h1>${t("thoughts")}</h1>
+        <ul class="thought-list" role="list">
+          ${thoughts.map((thought) => `<li><p>${thought[currentLanguage]}</p></li>`).join("")}
+        </ul>
       </section>
     `
   },
@@ -523,12 +562,6 @@ const pages = {
     <p>很喜欢王小波的这本的神神叨叨话册子，虽然书中排列词汇的艺术还有待商榷——例如把屎橛子，屙尿，动物们，和皇帝排站在两页之间，真怕他们会打起来，但在我看来它仿佛是一个小小的斗士赶在夜里在墙根角落糊的小字报们，发出最质朴的呐喊。</p>
     <p>而且这本书没有序言和简介，我喜欢这种直接和对读者的信任，虽然有的话我也不会看的。</p>
   `, {}, "post-wang-xiaobo"),
-  "post-january": post("一月", "2023-01-28", `
-    <ol>
-      <li>对于 level / 管理者的祛魅</li>
-      <li>行为产生目的， 目的又产生更多相关行为。 以至于前后无从分清。</li>
-    </ol>
-  `, {}, "post-january"),
   links: page("Links", "Curated links from around the web.", [
     ["Engineering", "References and articles worth returning to."],
     ["Tools", "Small utilities, libraries, and workflows that proved useful."]
@@ -545,14 +578,14 @@ const pages = {
       </section>
     `
   },
-  "book-intelligence": post("智能简史", "读书笔记", `
+  "book-intelligence": post("智能简史", "", `
     <p>《智能简史》把神经科学、进化史和人工智能放在同一个框架里讨论：人脑并不是一次性设计出来的完美机器，而是在漫长演化中通过多次关键突破逐步形成的系统。</p>
     <p>这本书值得关注的核心问题是：为什么现代 AI 已经能在许多符号任务、文本任务和博弈任务上表现惊人，却仍然难以复现人类大脑在常识、身体协调、灵活规划和开放环境学习中的能力。</p>
     <p>待补充正式读书笔记。</p>
     <p><a class="inline-link" href="https://book.douban.com/subject/37252220/" target="_blank" rel="noreferrer">豆瓣条目</a></p>
   `, {}, "book-intelligence"),
-  privacy: page("Privacy", "This static website does not intentionally collect personal data.", [
-    ["Analytics", "No analytics script is included in this local version."],
+  privacy: page("Privacy", "Searches stay in your browser.", [
+    ["Analytics", "When enabled on the public site, Umami measures visits, traffic sources, approximate locations, and clicks to LinkedIn and GitHub. Local previews do not send analytics."],
     ["Contact", "Email links open your mail client and are not processed by this site."]
   ]),
   terms: page("Terms", "Simple terms for a personal website.", [
@@ -617,6 +650,13 @@ function page(title, description, items) {
   };
 }
 
+function postBackLink(id) {
+  if (archivedArticleIds.has(id)) return ["archive", t("backToArchive")];
+  if (id === "book-intelligence") return ["books", t("backToReading")];
+  if (readingNoteIds.has(id)) return ["reading-notes", t("backToReadingNotes")];
+  return ["blog", t("backToWriting")];
+}
+
 function post(title, date, body, metadata = {}, translationKey = "") {
   return {
     title,
@@ -628,16 +668,15 @@ function post(title, date, body, metadata = {}, translationKey = "") {
       const visibleBody = translation?.content || body;
       const plainText = visibleBody.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
       const minutes = Math.max(1, Math.ceil(plainText.length / (currentLanguage === "en" ? 1000 : 450)));
-      const backRoute = translationKey === "book-intelligence" ? "books" : (readingNoteIds.has(translationKey) ? "reading-notes" : "blog");
-      const backLabel = translationKey === "book-intelligence" ? t("backToReading") : (readingNoteIds.has(translationKey) ? t("backToReadingNotes") : t("backToWriting"));
+      const [backRoute, backLabel] = postBackLink(translationKey);
       return `
       <article class="page post">
         <a class="back-link" href="#${backRoute}" data-route="${backRoute}">← ${backLabel}</a>
-        ${translation ? `<p class="translation-note">Translated from the original Chinese and lightly adapted for natural English.</p>` : ""}
-        <div class="post-kicker">${metadata.sources ? metadata.sources.map((source) => source.label).join(" · ") : (metadata.source || "庆橙")}</div>
+        ${translation && !translation.originalEnglish ? `<p class="translation-note">Translated from Chinese.</p>` : ""}
+        <div class="post-kicker">${metadata.sources ? metadata.sources.map((source) => source.label).join(" · ") : (metadata.source || siteName)}</div>
         <h1>${visibleTitle}</h1>
         <div class="post-meta">
-          <time datetime="${date}">${formatDate(date)}</time>
+          ${date ? `<time datetime="${date}">${formatDate(date)}</time>` : `<span>${t("readingNotes")}</span>`}
           <span>${minutes} ${t("minuteRead")}</span>
           ${metadata.sources ? metadata.sources.map((source) => `<a href="${source.url}" target="_blank" rel="noreferrer">${source.label} ${t("original")} ↗</a>`).join("") : ""}
         </div>
@@ -652,13 +691,69 @@ const mobileNav = document.querySelector("[data-mobile-nav]");
 const searchModal = document.querySelector("[data-search-modal]");
 const searchInput = document.querySelector("[data-search-input]");
 const searchResults = document.querySelector("[data-search-results]");
+const trackPage = initAnalytics(document.currentScript?.dataset.websiteId);
+
+function initAnalytics(websiteId) {
+  if (!websiteId || window.location.hostname !== "snoooooow.github.io" ||
+      navigator.doNotTrack === "1" || navigator.globalPrivacyControl) return;
+
+  // Use the router's completed render as the only pageview source.
+  const script = document.createElement("script");
+  script.src = "https://cloud.umami.is/script.js";
+  script.dataset.websiteId = websiteId;
+  script.dataset.autoPageview = "false";
+  script.async = true;
+  let pending = [];
+  let previous;
+  let lastPage;
+  function send(view) {
+    if (pending) pending.push(view);
+    else window.umami?.track(props => ({ ...props, ...view }));
+  }
+  script.onload = () => {
+    const queue = pending;
+    pending = null;
+    queue.forEach(send);
+  };
+  script.onerror = () => { pending = null; };
+  document.head.append(script);
+
+  document.addEventListener("click", event => {
+    const link = event.target.closest("[data-outbound]");
+    if (link && previous) send({ ...previous, name: "Click " + link.dataset.outbound });
+  });
+
+  return route => {
+    const page = currentLanguage + "/" + route;
+    if (lastPage === page) return;
+    lastPage = page;
+    const url = new URL(window.location.href);
+    url.hash = route;
+    url.search = "";
+    if (currentLanguage === "en") url.searchParams.set("lang", "en");
+    const referrer = previous ? new URL(previous.url, url.origin).href : document.referrer;
+    if (!previous) {
+      const params = new URLSearchParams(window.location.search);
+      for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"]) {
+        if (params.has(key)) url.searchParams.set(key, params.get(key));
+      }
+    }
+    previous = { url: url.pathname + url.search + url.hash, title: document.title, referrer };
+    send(previous);
+  };
+}
 
 function navigate(route) {
   const key = pages[route] ? route : "home";
   app.innerHTML = pages[key].render();
   const visibleTitle = pages[key].displayTitle ? pages[key].displayTitle() :
-    ({ home: t("brand"), blog: t("writing"), "reading-notes": t("readingNotes"), books: t("reading") }[key] || pages[key].title);
-  document.title = key === "home" ? `Jing Yu — ${t("brand")}` : `${visibleTitle} | ${t("brand")}`;
+    ({ blog: t("writing"), "reading-notes": t("readingNotes"), books: t("reading") }[key] || pages[key].title);
+  document.title = key === "home" ? siteName : `${visibleTitle} | ${siteName}`;
+  trackPage?.(key);
+  document.querySelectorAll(".topbar [data-route]").forEach((link) => {
+    if (link.dataset.route === key) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
   mobileNav.classList.remove("is-open");
   app.focus({ preventScroll: true });
   window.scrollTo({ top: 0, left: 0 });
@@ -666,7 +761,12 @@ function navigate(route) {
 }
 
 function currentRoute() {
-  return window.location.hash.replace("#", "") || "home";
+  const route = window.location.hash.slice(1);
+  if (route === "post-january") {
+    history.replaceState(null, "", "#thoughts");
+    return "thoughts";
+  }
+  return route || "home";
 }
 
 function openSearch() {
@@ -684,9 +784,11 @@ function closeSearch() {
 
 function renderSearch(query) {
   const q = query.trim().toLowerCase();
-  const matches = Object.entries(pages).filter(([, pageData]) => {
+  const matches = Object.entries(pages).filter(([route, pageData]) => {
+    if (!q) return !archivedArticleIds.has(route);
     const title = pageData.displayTitle ? pageData.displayTitle() : pageData.title;
-    return !q || `${title} ${pageData.text}`.toLowerCase().includes(q);
+    const translation = currentLanguage === "en" ? englishArticles[route]?.content : "";
+    return `${title} ${pageData.text} ${translation?.replace(/<[^>]+>/g, " ") || ""}`.toLowerCase().includes(q);
   });
 
   searchResults.innerHTML = matches
