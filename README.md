@@ -1,39 +1,13 @@
- https://snoooooow.github.io/blog/
- 
-## Welcome to GitHub Pages
+# Jing Yu
 
-You can use the [editor on GitHub](https://github.com/Snoooooow/snoooow.github.io/edit/master/README.md) to maintain and preview the content for your website in Markdown files.
+The blog has moved to [realjingyu.github.io](https://realjingyu.github.io/).
+Publish new posts and site changes in
+[realjingyu/realjingyu.github.io](https://github.com/realjingyu/realjingyu.github.io).
 
-Whenever you commit to this repository, GitHub Pages will run [Jekyll](https://jekyllrb.com/) to rebuild the pages in your site, from the content in your Markdown files.
+This repository keeps the original GitHub Pages links working. Its homepage
+forwards language, campaign parameters and article fragments to the new site.
+The X shortcut points to the English homepage. The archived feed retains its
+original item IDs and links to the new site.
 
-### Markdown
-
-Markdown is a lightweight and easy-to-use syntax for styling your writing. It includes conventions for
-
-```markdown
-Syntax highlighted code block
-
-# Header 1
-## Header 2
-### Header 3
-
-- Bulleted
-- List
-
-1. Numbered
-2. List
-
-**Bold** and _Italic_ and `Code` text
-
-[Link](url) and ![Image](src)
-```
-
-For more details see [GitHub Flavored Markdown](https://guides.github.com/features/mastering-markdown/).
-
-### Jekyll Themes
-
-Your Pages site will use the layout and styles from the Jekyll theme you have selected in your [repository settings](https://github.com/Snoooooow/snoooow.github.io/settings). The name of this theme is saved in the Jekyll `_config.yml` configuration file.
-
-### Support or Contact
-
-Having trouble with Pages? Check out our [documentation](https://help.github.com/categories/github-pages-basics/) or [contact support](https://github.com/contact) and we’ll help you sort it out.
+Subscribe to [the current RSS feed](https://realjingyu.github.io/feed.xml)
+for future posts.

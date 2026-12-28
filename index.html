@@ -1,104 +1,19 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Jing Yu</title>
-    <meta
-      name="description"
-      content="Jing Yu works at OpenAI on search, shopping, and personalization in ChatGPT."
-    />
-    <meta
-      name="keywords"
-      content="Jing Yu,personal website,software,writing,books"
-    />
-    <meta name="author" content="Jing Yu" />
-    <meta property="og:title" content="Jing Yu" />
-    <meta
-      property="og:description"
-      content="Jing Yu works at OpenAI on search, shopping, and personalization in ChatGPT."
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://snoooooow.github.io/blog/" />
-    <meta property="og:site_name" content="Jing Yu" />
-    <meta name="twitter:card" content="summary" />
-    <link rel="alternate" type="application/rss+xml" title="Jing Yu - All Posts" href="./feed.xml" />
-    <link rel="stylesheet" href="./styles.css?v=20261224c" />
+    <link rel="canonical" href="https://realjingyu.github.io/">
+    <meta property="og:url" content="https://realjingyu.github.io/">
+    <script>
+      location.replace("https://realjingyu.github.io/" + location.search + location.hash);
+    </script>
+    <noscript>
+      <meta http-equiv="refresh" content="0; url=https://realjingyu.github.io/">
+    </noscript>
   </head>
   <body>
-    <nav class="topbar">
-      <div class="nav-inner">
-        <a class="brand" href="#home" data-route="home" lang="en">Jing Yu</a>
-
-        <div class="desktop-nav" aria-label="Primary navigation">
-          <button class="search-button" type="button" data-open-search aria-label="Open search">
-            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-            <span data-i18n="search">搜索...</span>
-            <kbd>⌘ K</kbd>
-          </button>
-          <a href="#blog" data-route="blog" data-i18n="writing">写作</a>
-          <a href="#thoughts" data-route="thoughts" data-i18n="thoughts">随想</a>
-          <a href="#reading-notes" data-route="reading-notes" data-i18n="readingNotes">读书笔记</a>
-          <a href="#books" data-route="books" data-i18n="reading">阅读</a>
-          <div class="language-switcher" aria-label="Language">
-            <button type="button" data-language="zh" aria-pressed="true">中文</button>
-            <span aria-hidden="true">/</span>
-            <button type="button" data-language="en" aria-pressed="false">EN</button>
-          </div>
-        </div>
-
-        <div class="mobile-actions">
-          <button class="icon-button" type="button" data-open-search aria-label="Open search"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
-          <button class="icon-button" type="button" data-menu-toggle aria-label="Toggle menu">
-            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
-          </button>
-        </div>
-      </div>
-      <div class="mobile-nav" data-mobile-nav>
-        <a href="#blog" data-route="blog" data-i18n="writing">写作</a>
-        <a href="#thoughts" data-route="thoughts" data-i18n="thoughts">随想</a>
-        <a href="#reading-notes" data-route="reading-notes" data-i18n="readingNotes">读书笔记</a>
-        <a href="#books" data-route="books" data-i18n="reading">阅读</a>
-        <div class="language-switcher" aria-label="Language">
-          <button type="button" data-language="zh" aria-pressed="true">中文</button>
-          <span aria-hidden="true">/</span>
-          <button type="button" data-language="en" aria-pressed="false">EN</button>
-        </div>
-      </div>
-    </nav>
-
-    <main id="app" class="site-main" tabindex="-1"></main>
-
-    <footer class="footer">
-      <div class="socials" aria-label="Social links">
-        <a href="https://github.com/Snoooooow" target="_blank" rel="noreferrer" aria-label="GitHub" data-outbound="GitHub">GitHub</a>
-        <a href="https://saisnote.wordpress.com/" target="_blank" rel="noreferrer" aria-label="WordPress archive">WordPress</a>
-        <a href="./feed.xml" aria-label="RSS feed">RSS</a>
-      </div>
-      <div class="legal">
-        <span>© 2026 Jing Yu</span>
-      </div>
-    </footer>
-
-    <div class="search-modal" data-search-modal aria-hidden="true">
-      <div class="search-backdrop" data-close-search></div>
-      <section class="search-box" role="dialog" aria-modal="true" aria-label="Search Jing Yu’s website">
-        <div class="search-input-wrap">
-          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-          <input type="search" placeholder="Search pages..." data-search-input />
-          <button type="button" data-close-search aria-label="Close search">x</button>
-        </div>
-        <div class="search-results" data-search-results></div>
-      </section>
-    </div>
-
-    <script src="./posts.js"></script>
-    <script src="./medium-posts.js"></script>
-    <script src="./translations.js?v=20261224c"></script>
-    <script src="./douban-books.js?v=20261126a"></script>
-    <!-- Public Umami Cloud Website ID. Leave empty to disable analytics. -->
-    <script src="./app.js?v=20261224e" data-website-id="0f43c031-b936-4697-9c58-3acb2ee803e3"></script>
+    <a href="https://realjingyu.github.io/">Jing Yu’s blog</a>
   </body>
 </html>
